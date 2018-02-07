@@ -31,7 +31,7 @@ QMUILogWarn(@"QMUIAssetLibrary", @"读取资源错误，error is %@", error);
 ### 3. 过滤
 通过 QMUIKit 自带的 `QMUILogManagerViewController` 提供过滤的功能（最关键），可让控制台只显示某个指定 name 的 log，这样就不会受到其他无关 log 的影响（读某个关键 log 的时候忽然被大量其他 log 推走的感受历历在目）。在 log name 超过一定数量时还会提供搜索框和右边的 section index 索引条方便检索。
 
-注意只有曾经打印过的 log name 才会出现在列表里。
+注意只有曾经打印过的 log name 才会出现在列表里。另外 `NSLog()` 的 log 暂时无法被过滤，后续会优化这一点。
 
 ![image](https://user-images.githubusercontent.com/1190261/35921685-5417f96c-0c56-11e8-8425-03757b4e3c7f.png)
 
