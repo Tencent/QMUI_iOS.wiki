@@ -151,3 +151,11 @@ visualEffectView.effect = UIVisualEffect.qd_standardBlurEffect;
 如果上述提供的功能仍未能满足业务的需求，也可直接重写 UIView/UIViewController 的 `qmui_themeDidChangeByManager:identifier:theme:` 方法，在内部写自己的逻辑。
 
 至此整个 App 的主题实现和 Dark Mode 兼容工作就全部完成了。
+
+至于主题的切换，如果 App 只是兼容 iOS 13 Dark Mode，则不需要理会这一点，如果 App 里有提供主动切换主题的操作给用户，则可参照以下代码：
+
+```Objective-C
+QMUIThemeManager.sharedInstance.currentThemeIdentifier = @"Dark";// 切换到名为 Dark 的主题
+// 或
+QMUIThemeManager.sharedInstance.currentTheme = darkTheme;// 切换到 darkTheme 主题对象
+```
