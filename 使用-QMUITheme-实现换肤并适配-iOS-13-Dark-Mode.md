@@ -5,8 +5,10 @@
 iOS 13 系统新增了 Dark Mode，需要项目自行适配，系统提供的适配方案简述如下：
 1. **UIView 层面**
     1. 对于 `UIColor`，使用 `UIColor (DynamicColors)` 里提供的新 API 去初始化颜色，例如 `+[UIColor colorWithDynamicProvider:]`，或者用 Xcode 11 在 Assets 里为每个颜色创建一个 Color Set 然后在 Appearances 里选择带有 Dark 的选项来生成一个动态颜色，代码里通过 `+[UIColor colorNamed:]` 来获取颜色。
+        
+        <img src="https://user-images.githubusercontent.com/1190261/61712325-a4969400-ad88-11e9-93f2-6f3a95b968ef.png" width="538" />
     2. 对于 `UIImage`，使用 Xcode 11 在 Assets 里的 Appearances 选择带有 Dark 的选项来创建一个动态的图片。
-        <img src="https://user-images.githubusercontent.com/1190261/61692268-e19a6080-ad5f-11e9-9e2d-40018ee32704.png" width="700" />
+        <img src="https://user-images.githubusercontent.com/1190261/61692268-e19a6080-ad5f-11e9-9e2d-40018ee32704.png" width="538" />
     3. 对于 `UIVisualEffect`，使用 iOS 10 之后的 `UIBlurEffectStyle`（例如 `UIBlurEffectStyleRegular`），系统会自动切换 Light/Dark 样式。
     4. 其他内容可在 `traitCollectionDidChange:` 里根据 `self.traitCollection.userInterfaceStyle` 的值来判断当前的主题。
 2. **UIViewController 层面**，通过在 `traitCollectionDidChange:` 里根据 `self.traitCollection.userInterfaceStyle` 的值来判断当前的主题。
