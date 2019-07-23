@@ -89,12 +89,7 @@ if (@available(iOS 13.0, *)) {
         if (trait.userInterfaceStyle == UIUserInterfaceStyleDark) {
             return @"Dark";// 表示当检测到系统开启了 Dark Mode 时，将主题自动切换到 Dark
         }
-        
-        if ([QMUIThemeManager.sharedInstance.currentThemeIdentifier isEqual:@"Dark"]) {
-            return @"Default";// 如果系统关闭了 Dark Mode，则将当前的 Dark 主题切换回 Default
-        }
-        
-        return QMUIThemeManager.sharedInstance.currentThemeIdentifier;
+        return @"Default";
     };
     
     // 然后让 QMUIThemeManager 自动响应系统的 Dark Mode 切换
