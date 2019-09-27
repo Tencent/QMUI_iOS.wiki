@@ -41,12 +41,15 @@ iOS 13 系统新增了 Dark Mode，需要项目自行适配，系统提供的适
 1. **QMUIThemeManager**
     
     这是全局的主题管理器，业务项目可以通过它注册、移除、切换主题。同时在 iOS 13 下它也负责监听系统 Dark Mode 的切换，并将其映射为已注册的某个业务主题。
-2. **主题（theme）**
+2. **QMUIThemeManagerCenter**
+    
+    管理 QMUIThemeManager 的工具，`QMUIThemeManager` 也只有通过 `QMUIThemeManagerCenter` 才能生成具体的实例。主要用于实现一个项目里存在多个维度的主题的场景。对于只需要一个维度的主题的项目而言，任何时候都使用 `QMUIThemeManagerCenter.defaultThemeManager` 获取 manager 实例即可。
+3. **主题（theme）**
     
     对项目而言，主题可以是任意的对象类型，存在多个主题时，不同主题也可以是不相同的类型，甚至可以是一个无意义仅占位用的 `NSNull`。一个主题对象通常用于存储全局的颜色、图片等信息。在 QMUI Demo 里，每个主题对应一个 QMUI 配置表，也即 `NSObject<QDThemeProtocol> *` 类型。
     
     对 `QMUIThemeManager` 而言，一个主题对应一个唯一的 `identifier`。与主题类似，identifier 对类型也没有要求，只需要支持 `NSCopying` 协议即可，所以可以用 `NSString`、`NSNumber`等常见类型，怎么方便怎么来。
-3. **动态对象**
+4. **动态对象**
     
     换肤的直接操作对象通常只有 `UIColor`（包含 `CGColor`）、`UIImage`、`UIVisualEffect` 这三种，在以前，当你拿到一个 `UIColor` 对象，它对应什么实体的色值，是确定的，但在 iOS 13 或 QMUITheme 体系下，同一个 color 对象在不同的主题下可能会展示出不同的色值，于是这种对象我们称之为“动态对象”。动态对象均需要以特定的方式来创建，例如：
     ```Objective-C
@@ -77,7 +80,7 @@ iOS 13 系统新增了 Dark Mode，需要项目自行适配，系统提供的适
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleThemeDidChangeNotification:) name:QMUIThemeDidChangeNotification object:nil];
 
 // 2. 然后设置用于生成主题的 block，在需要的时候 QMUIThemeManager 会通过这个 block 得到一个主题对象
-QMUIThemeManager.sharedInstance.themeGenerator = ^__kindof NSObject * _Nonnull(NSString * _Nonnull identifier) {
+QMUIThemeManagerCenter.defaultThemeManager.themeGenerator = ^__kindof NSObject * _Nonnull(NSString * _Nonnull identifier) {
     if ([identifier isEqualToString:@"Default"]) return QMUIConfigurationTemplate.new;
     if ([identifier isEqualToString:@"Dark"]) return QMUIConfigurationTemplateDark.new;
     return nil;
@@ -87,7 +90,7 @@ QMUIThemeManager.sharedInstance.themeGenerator = ^__kindof NSObject * _Nonnull(N
 // 如果不需要兼容 iOS 13 Dark Mode，则不需要这一段代码
 if (@available(iOS 13.0, *)) {
     // 先通过这个 block 来决定当系统的 Dark Mode 发生切换时，要如何映射到业务的主题
-    QMUIThemeManager.sharedInstance.identifierForTrait = ^__kindof NSObject<NSCopying> * _Nonnull(UITraitCollection * _Nonnull trait) {
+    QMUIThemeManagerCenter.defaultThemeManager.identifierForTrait = ^__kindof NSObject<NSCopying> * _Nonnull(UITraitCollection * _Nonnull trait) {
         if (trait.userInterfaceStyle == UIUserInterfaceStyleDark) {
             return @"Dark";// 表示当检测到系统开启了 Dark Mode 时，将主题自动切换到 Dark
         }
@@ -95,7 +98,7 @@ if (@available(iOS 13.0, *)) {
     };
     
     // 然后让 QMUIThemeManager 自动响应系统的 Dark Mode 切换
-    QMUIThemeManager.sharedInstance.respondsSystemStyleAutomatically = YES;
+    QMUIThemeManagerCenter.defaultThemeManager.respondsSystemStyleAutomatically = YES;
 }
 ```
 
@@ -152,7 +155,7 @@ visualEffectView.effect = UIVisualEffect.qd_standardBlurEffect;
 至于主题的切换，如果 App 只是兼容 iOS 13 Dark Mode，则不需要理会这一点，如果 App 里有提供主动切换主题的操作给用户，则可参照以下代码：
 
 ```Objective-C
-QMUIThemeManager.sharedInstance.currentThemeIdentifier = @"Dark";// 切换到名为 Dark 的主题
+QMUIThemeManagerCenter.defaultThemeManager.currentThemeIdentifier = @"Dark";// 切换到名为 Dark 的主题
 // 或
-QMUIThemeManager.sharedInstance.currentTheme = darkTheme;// 切换到 darkTheme 主题对象
+QMUIThemeManagerCenter.defaultThemeManager.currentTheme = darkTheme;// 切换到 darkTheme 主题对象
 ```
