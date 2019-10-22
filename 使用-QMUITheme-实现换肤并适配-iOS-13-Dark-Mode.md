@@ -13,6 +13,20 @@ iOS 13 系统新增了 Dark Mode，需要项目自行适配，系统提供的适
     4. 其他内容可在 `traitCollectionDidChange:` 里根据 `self.traitCollection.userInterfaceStyle` 的值来判断当前的主题。
 2. **UIViewController 层面**，通过在 `traitCollectionDidChange:` 里根据 `self.traitCollection.userInterfaceStyle` 的值来判断当前的主题。
 
+3. **WebView 层面**，需要业务通过 CSS Media Query 自己适配，这里推荐使用来自 Tencent QQMail [@lianzhifeng](https://github.com/lianzhifeng) 的实现方案，与 WebView 相关的内容下文不再展开。
+    ```CSS
+    @media (prefers-color-scheme: dark) {
+        html {
+            background: #fff !important;
+            filter: invert(1) hue-rotate(180deg);
+        }
+        img {
+            filter: hue-rotate(180deg) invert(1);
+        }
+    }
+    ```
+    <img width="450" src="https://user-images.githubusercontent.com/1190261/67284177-ae56a180-f507-11e9-96b5-f622c289c09a.png" />
+
 ### 二、系统适配方案的局限性
 
 1. 对于 `UIColor`，系统有 API 生成动态颜色，但 `CGColor` 却没有，所以使用到 `CGColor` 的地方都需要重写 `traitCollectionDidChange:` 在里面重新设置一遍，无法保持代码风格的一致性。
