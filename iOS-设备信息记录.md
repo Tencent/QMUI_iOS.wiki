@@ -1,3 +1,7 @@
+后续不再更新，请通过 https://www.screensizes.app/ 查看。
+
+-------
+
 * 本文档用于 Apple 发布新设备时更新代码参考用。
 * `/`后面的值为开启了放大模式后的值。
 * `is Notched Screen` 对应 `QMUIHelper.isNotchedScreen`。
