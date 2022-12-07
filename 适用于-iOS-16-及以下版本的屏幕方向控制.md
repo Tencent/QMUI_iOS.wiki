@@ -2,7 +2,7 @@
 
 通常 App 对屏幕方向的控制只有三种场景。
 
-**一、不同界面支持不同的方向**
+## 一、不同界面支持不同的方向
 
 1. 开启配置表的 `AutomaticallyRotateDeviceOrientation` 开关。
 2. 在 `-[UIViewController supportedInterfaceOrientations]` 里返回当前界面希望支持的方向。
@@ -21,7 +21,7 @@
 然后正常地进行你的 push/present，iOS 16 里系统都会自动处理，iOS 15 QMUI 会帮你处理。
 
 
-**二、停留在当前界面，强制旋转为某个指定方向**
+## 二、停留在当前界面，强制旋转为某个指定方向
 
 ```objc
 // 注意传进去的方向必须包含在当前界面的 supportedInterfaceOrientations 返回值返回内
@@ -30,7 +30,7 @@
 
 旋转为横屏后，此时如果你手动将设备旋转回竖屏，界面也会跟着回到竖屏。
 
-**三、停留在当前界面，强制旋转为某个指定方向并锁定该方向**
+## 三、停留在当前界面，强制旋转为某个指定方向并锁定该方向
 
 ```objc
 self.shouldLockInLandscape = YES;// 在某个时机修改 supportedInterfaceOrientations 的返回值为你想锁定的方向
